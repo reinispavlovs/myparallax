@@ -1,8 +1,12 @@
-# Project Parallax
+# MyParallax (Project Parallax)
 
 > An open evidence map on consciousness (near-death experiences), megalithic engineering and cosmic cycles. For each claim it shows what is established, partial or missing. Percentages are checklist coverage, not the probability that a claim is true. Maintained by Reinis Pavlovs (independent researcher, ORCID 0009-0004-3972-8872). AI-assisted summaries are human-reviewed before publication.
 
 ## Start here
+- [Evidence map](https://www.myparallax.org/evidence-map.html): twelve claimed links between megaliths, near-death and out-of-body experiences and cosmic cycles, each marked established, partial or missing data
+- [Out-of-body experiences](https://www.myparallax.org/out-of-body-experiences.html): what the evidence shows
+- [Cosmic cycles and cataclysms](https://www.myparallax.org/cosmic-cycles.html): what the evidence shows
+- [Natural and traditional medicine](https://www.myparallax.org/medicine-evidence.html): 20 remedies graded A to D
 - [Methodology](https://www.myparallax.org/methodology.html): how coverage is scored, what it is not, limits, public corrections log, how to cite
 - [Near-death experience evidence ladder](https://www.myparallax.org/nde-evidence.html): step-by-step evidence status with sources
 - [Megaliths and acoustics](https://www.myparallax.org/megaliths-cosmology.html): documented vs reported vs contested, per site
