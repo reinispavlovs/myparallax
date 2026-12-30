@@ -167,6 +167,20 @@
   @media (prefers-reduced-motion: reduce){
     #flash{transition:none !important;}
   }
+
+  #gnav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:8px;}
+  #gnav a,#gnav button{font:600 13px Inter,sans-serif;color:#e2e8f0;background:rgba(9,13,17,.85);border:1px solid var(--line);border-radius:9px;padding:9px 14px;text-decoration:none;cursor:pointer;}
+  #gnav button{color:var(--gold);} #gnav a:hover,#gnav button:hover{border-color:var(--gold);}
+  body:has(#earthHud:not(.hidden)) #topbar{display:none;}
+  body:has(#earthHud:not(.hidden)) #quote{max-width:195px;bottom:40px;font-size:11.5px;}
+  @media (max-width:1250px){body:has(#earthHud:not(.hidden)) #quote{display:none;}}
+  @media (max-width:720px){#gnav{left:auto;right:16px;top:16px;transform:none;}}
+  #glabels{position:fixed;inset:0;z-index:4;pointer-events:none;transition:opacity .3s;overflow:hidden;}
+  .glab{position:absolute;left:0;top:0;white-space:nowrap;font:500 12px Inter,sans-serif;color:#e2e8f0;text-shadow:0 0 5px #000,0 0 9px #000,0 1px 2px #000;background:none;border:0;padding:0;}
+  .glab.now{color:#fff3d6;font-weight:700;font-size:13px;} .glab.dino{color:#bbf7d0;font-weight:600;} .glab.dim{color:#a8956a;font-size:11px;}
+  .glab.arc{pointer-events:auto;cursor:pointer;color:#052e16;background:#86efac;text-shadow:none;font-weight:700;border-radius:10px;padding:7px 13px;} .glab.arc small{display:block;font-weight:500;font-size:11px;} .glab.arc:hover{background:#bbf7d0;}
+  @media (max-width:720px){.glab.dim{display:none!important;} .glab{font-size:11px;} #wordmark{display:none;}}
+  #hint{top:22%;}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -180,23 +194,21 @@
 <div id="flash"></div>
 <div class="bracket tl"></div><div class="bracket tr"></div>
 <div class="bracket bl"></div><div class="bracket br"></div>
-<div id="hint" class="mono">drag to rotate · pinch or scroll to zoom</div>
+<div id="hint" class="mono" data-g>drag to rotate · pinch or scroll to zoom</div>
 
+<div id="gnav"><a href="/">← MyParallax</a><button id="lang-toggle-btn" type="button" aria-label="Latviski / English">LV</button></div>
+<div id="glabels"></div>
 <div id="topbar">
-  <div id="wordmark"><a href="index.html" style="color:inherit;text-decoration:none">PROJECT PARALLAX</a><span>GALACTIC POSITIONING SYSTEM</span></div>
+  <div id="wordmark"><a href="index.html" style="color:inherit;text-decoration:none">MYPARALLAX</a><span data-g>GALACTIC POSITIONING SYSTEM</span></div>
   <div id="coords" class="mono">
-    SOL–EARTH VECTOR <b id="vecReadout">ACTIVE</b><br>
-    GALACTIC YEAR PHASE <b id="phaseReadout">0.0%</b>
+    <span data-g>SOL–EARTH VECTOR</span> <b id="vecReadout">ACTIVE</b><br>
+    <span data-g>GALACTIC YEAR PHASE</span> <b id="phaseReadout">0.0%</b>
   </div>
 </div>
 
-<div id="quote" class="mono fade in">
-  Because we complete a full galactic circle every <em>250 million years</em>, in our brief epoch
-  we are always traversing uncharted cosmic coordinates — never where we have been before,
-  and never knowing what lies ahead.
-</div>
+<div id="quote" class="mono fade in">Because we complete a full galactic circle every <em>250 million years</em>, in our brief epoch we are always traversing uncharted cosmic coordinates — never where we have been before, and never knowing what lies ahead.</div>
 
-<div id="stagebtn"><button id="zoomBtn">Zoom to Earth</button></div>
+<div id="stagebtn"><button id="zoomBtn" data-g>Zoom to Earth</button></div>
 <div id="tooltip" class="hidden mono"></div>
 
 <div id="earthHud" class="hidden">
@@ -204,30 +216,27 @@
     <div class="name" id="eraName">—</div>
     <div class="year mono" id="eraYear">—</div>
   </div>
-  <button id="returnBtn" class="fade">← Return to Galactic View</button>
+  <button id="returnBtn" class="fade" data-g>← Return to Galactic View</button>
   <button id="focusBtn" class="fade hidden">◎ Focus: Impact Site</button>
   <div class="panel fade" id="dataPanel">
-    <div class="row"><span>ICE COVERAGE (N. HEMI)</span><span id="dIce">—</span></div>
-    <div class="row"><span>SEA LEVEL Δ</span><span id="dSea">—</span></div>
-    <div class="row"><span>SAHARA VEGETATION IDX</span><span id="dSahara">—</span></div>
-    <div class="row"><span>EXPOSED LAND BRIDGES</span><span id="dBridge">—</span></div>
-    <div class="row"><span>GEOMAGNETIC FIELD</span><span id="dField">—</span></div>
+    <div class="row"><span data-g>ICE COVERAGE (N. HEMI)</span><span id="dIce">—</span></div>
+    <div class="row"><span data-g>SEA LEVEL Δ</span><span id="dSea">—</span></div>
+    <div class="row"><span data-g>SAHARA VEGETATION IDX</span><span id="dSahara">—</span></div>
+    <div class="row"><span data-g>EXPOSED LAND BRIDGES</span><span id="dBridge">—</span></div>
+    <div class="row"><span data-g>GEOMAGNETIC FIELD</span><span id="dField">—</span></div>
   </div>
   <div class="panel fade" id="timelinePanel">
     <div class="chapters">
-      <span>DINOSAURS</span><span>IMPACT</span><span>DRIFT</span><span>POLE REVERSAL</span>
-      <span>ICE AGE</span><span>FLOODS</span><span>SAHARA</span><span>MODERN</span>
+      <span data-g>DINOSAURS</span><span data-g>IMPACT</span><span data-g>DRIFT</span><span data-g>POLE REVERSAL</span>
+      <span data-g>ICE AGE</span><span data-g>FLOODS</span><span data-g>SAHARA</span><span data-g>MODERN</span>
     </div>
     <input id="slider" type="range" min="0" max="100" value="100" step="0.2"
            aria-label="Geo-temporal timeline">
-    <div id="footnote">Continental positions before the modern era are an illustrative reconstruction
-      (rigid drift of real satellite imagery, not surveyed plate data). Cloud cover is today's, shown
-      unchanged across all eras for visual continuity. Ice extent, sea level and vegetation are a
-      stylized model, not measured data.</div>
+    <div id="footnote" data-g>Continental positions before the modern era are an illustrative reconstruction (rigid drift of real satellite imagery, not surveyed plate data). Cloud cover is today's, shown unchanged across all eras for visual continuity. Ice extent, sea level and vegetation are a stylized model, not measured data.</div>
   </div>
   <div class="panel fade" id="gridToggle" role="button" tabindex="0">
     <b id="gridState">TELLURIC GRID: OFF</b>
-    <small>symbolic overlay, not a measured field</small>
+    <small data-g>symbolic overlay, not a measured field</small>
   </div>
 </div>
 
@@ -235,6 +244,16 @@
 <script>
 (function(){
 "use strict";
+const LV={"Age of Dinosaurs · 230–66 million years ago": "Dinozauru laikmets · pirms 230–66 milj. gadu", "First dinosaurs": "Pirmie dinozauri", "The oldest undisputed fossils are about 230 million years old. The Sun was then almost where it is now, one galactic lap ago.": "Senākās neapstrīdētās fosilijas ir ap 230 milj. gadu vecas. Saule toreiz bija gandrīz tur, kur tagad, tikai vienu galaktikas apli agrāk.", "See Earth then →": "Skatīt Zemi toreiz →", "Cambrian Explosion": "Kembrija sprādziens", "Solar System forms": "Rodas Saules sistēma", "Snowball Earth": "Sniega bumbas Zeme", "Because we complete a full galactic circle every <em>250 million years</em>, in our brief epoch we are always traversing uncharted cosmic coordinates — never where we have been before, and never knowing what lies ahead.": "Pilnu apli ap galaktiku mēs veicam ik pēc <em>250 miljoniem gadu</em>. Tāpēc savā īsajā laikmetā vienmēr esam vietā, kur nekad neesam bijuši, un nezinām, kas gaida priekšā.", "Every era on this globe was, to those who lived it, simply <em>the present</em>. Impact winters, inverted poles, ice sheets and floods are all the same planet, seen through different coordinates in time.": "Katrs laikmets uz šī globusa kādam bija vienkārši <em>tagadne</em>. Trieciena ziema, apgriezti poli, ledus segas un plūdi ir viena un tā pati planēta dažādos laikos.", "Continental positions before the modern era are an illustrative reconstruction (rigid drift of real satellite imagery, not surveyed plate data). Cloud cover is today's, shown unchanged across all eras for visual continuity. Ice extent, sea level and vegetation are a stylized model, not measured data.": "Kontinentu novietojums senākos laikmetos ir ilustratīva rekonstrukcija (pārbīdīti īsti satelītattēli, nevis izmērīti plātņu dati). Mākoņi visos laikmetos ir mūsdienu. Ledus, jūras līmenis un veģetācija ir vienkāršots modelis, nevis mērījumi.", "GALACTIC POSITIONING SYSTEM": "ATRAŠANĀS VIETA GALAKTIKĀ", "drag to rotate · pinch or scroll to zoom": "velc, lai grozītu · ritini vai savelc, lai tuvinātu", "SOL–EARTH VECTOR": "SKATS", "GALACTIC YEAR PHASE": "GALAKTISKĀ GADA FĀZE", "Zoom to Earth": "Tuvināt Zemi", "← Return to Galactic View": "← Atpakaļ uz galaktiku", "◎ Focus: Impact Site": "◎ Tuvināt trieciena vietu", "◎ Exit Focus View": "◎ Beigt tuvinājumu", "ICE COVERAGE (N. HEMI)": "LEDUS SEGA (Z. PUSLODE)", "SEA LEVEL Δ": "JŪRAS LĪMENIS Δ", "SAHARA VEGETATION IDX": "SAHĀRAS ZAĻUMS", "EXPOSED LAND BRIDGES": "SAUSZEMES TILTI", "GEOMAGNETIC FIELD": "MAGNĒTISKAIS LAUKS", "DINOSAURS": "DINOZAURI", "IMPACT": "TRIECIENS", "DRIFT": "DREIFS", "POLE REVERSAL": "POLU MAIŅA", "ICE AGE": "LEDUS LAIKMETS", "FLOODS": "PLŪDI", "SAHARA": "SAHĀRA", "MODERN": "MŪSDIENAS", "symbolic overlay, not a measured field": "simbolisks slānis, nevis izmērīts lauks", "ACTIVE": "ATKLĀTI", "RECEDING": "APPLŪST", "SUBMERGED": "ZEM ŪDENS", "INVERTING": "MAINĀS", "STABLE": "STABILS", "TELLURIC GRID: ON": "TELŪRISKAIS TĪKLS: IESL.", "TELLURIC GRID: OFF": "TELŪRISKAIS TĪKLS: IZSL.", "GEO-TEMPORAL": "ZEME LAIKĀ", "GALACTIC ORBIT": "GALAKTISKĀ ORBĪTA", "Age of Dinosaurs": "Dinozauru laikmets", "Chicxulub Impact": "Čiksulubas trieciens", "Post-Impact Drift": "Pēc trieciena", "Geomagnetic Reversal Epoch": "Magnētisko polu maiņa", "Last Glacial Maximum": "Ledus laikmeta maksimums", "Meltwater Pulse / Floods": "Kušanas ūdeņi un plūdi", "Green Sahara": "Zaļā Sahāra", "Modern Earth": "Mūsdienu Zeme", "~68,000,000 BP": "pirms ~68 milj. gadu", "~66,000,000 BP": "pirms ~66 milj. gadu", "~40,000,000 BP": "pirms ~40 milj. gadu", "recurring · illustrative": "atkārtojas · ilustratīvi", "~20,000 BP": "pirms ~20 000 gadu", "~14,000–8,000 BP": "pirms ~14 000–8 000 gadu", "~6,000 BP": "pirms ~6 000 gadu", "2026 CE": "2026. gads", "You Are Here": "Tu esi šeit", "Present galactic position of the Solar System.": "Saules sistēmas pašreizējā vieta galaktikā.", "K–Pg Extinction": "Dinozauru izmiršana", "Non-avian dinosaurs vanish. Chicxulub impact horizon.": "Izzūd dinozauri, izņemot putnus. Čiksulubas trieciens pirms 66 milj. gadu.", "Cambrian Explosion (phase-equivalent)": "Kembrija sprādziens (pēc fāzes)", "Rapid diversification of complex animal life (~541 Mya; shown at its position within the current 250 My cycle).": "Strauja sarežģītu dzīvnieku attīstība (pirms ~541 milj. gadu; parādīts atbilstošajā vietā 250 milj. gadu aplī).", "Formation of the Solar System (phase-equivalent)": "Saules sistēmas rašanās (pēc fāzes)", "~4.6 Bya; plotted at its equivalent phase within one 250 My galactic orbit.": "Pirms ~4,6 mljrd. gadu; parādīts atbilstošajā vietā vienā 250 milj. gadu aplī.", "Snowball Earth episodes (phase-equivalent)": "Sniega bumbas Zeme (pēc fāzes)", "Global glaciations (~720 Mya onset), phase-mapped onto the current orbit for scale.": "Globāli apledojumi (sākums pirms ~720 milj. gadu), parādīti uz pašreizējās orbītas mērogam."};
+let lang='EN';try{if(localStorage.getItem('pp-lang')==='LV')lang='LV';}catch(e){}
+const X=s=>lang==='LV'&&LV[s]?LV[s]:s;
+const G=[...document.querySelectorAll('[data-g]')].map(e=>[e,e.textContent]), T0=document.title;
+const Q1="Because we complete a full galactic circle every <em>250 million years</em>, in our brief epoch we are always traversing uncharted cosmic coordinates — never where we have been before, and never knowing what lies ahead.",Q2="Every era on this globe was, to those who lived it, simply <em>the present</em>. Impact winters, inverted poles, ice sheets and floods are all the same planet, seen through different coordinates in time.";
+function applyLang(){G.forEach(([e,s])=>e.textContent=X(s));document.documentElement.lang=lang.toLowerCase();document.title=lang==='LV'?'3D globuss: Zeme laika gaitā un Saule galaktikā | MyParallax':T0;
+  document.getElementById('lang-toggle-btn').textContent=lang==='LV'?'EN':'LV';document.getElementById('quote').innerHTML=X(document.getElementById('earthHud').classList.contains('hidden')?Q1:Q2);
+  document.getElementById('gridState').textContent=X('TELLURIC GRID: '+(document.getElementById('gridToggle').classList.contains('on')?'ON':'OFF'));document.getElementById('focusBtn').textContent=X('◎ Focus: Impact Site');}
+document.getElementById('lang-toggle-btn').addEventListener('click',()=>{lang=lang==='LV'?'EN':'LV';try{localStorage.setItem('pp-lang',lang)}catch(e){}applyLang();});
+applyLang();
 
 if (typeof THREE === 'undefined') {
   document.body.innerHTML =
@@ -427,7 +446,8 @@ galaxyGroup.add(sunGlow);
 
 const MILESTONES = [
   {name:'You Are Here', mya:0, desc:'Present galactic position of the Solar System.'},
-  {name:'K–Pg Extinction', mya:66, desc:'Non-avian dinosaurs vanish. Chicxulub impact horizon.'},
+  {name:'K–Pg Extinction', mya:66, dino:1, desc:'Non-avian dinosaurs vanish. Chicxulub impact horizon.'},
+  {name:'First dinosaurs', mya:230, dino:1, desc:'The oldest undisputed fossils are about 230 million years old. The Sun was then almost where it is now, one galactic lap ago.'},
   {name:'Cambrian Explosion (phase-equivalent)', mya:41, desc:'Rapid diversification of complex animal life (~541 Mya; shown at its position within the current 250 My cycle).'},
   {name:'Formation of the Solar System (phase-equivalent)', mya:40, desc:'~4.6 Bya; plotted at its equivalent phase within one 250 My galactic orbit.'},
   {name:'Snowball Earth episodes (phase-equivalent)', mya:220, desc:'Global glaciations (~720 Mya onset), phase-mapped onto the current orbit for scale.'}
@@ -437,13 +457,39 @@ const msGeo = new THREE.SphereGeometry(0.85,14,14);
 MILESTONES.forEach(m=>{
   const angle = NOW_ANGLE - (m.mya % GALACTIC_YEAR_MY)/GALACTIC_YEAR_MY * Math.PI*2;
   const p = orbitPoint(angle);
-  const mat = new THREE.MeshBasicMaterial({color: m.mya===0 ? 0xfff3d6 : 0xd4af37});
+  const mat = new THREE.MeshBasicMaterial({color: m.mya===0 ? 0xfff3d6 : (m.dino ? 0x86efac : 0xd4af37)});
   const mesh = new THREE.Mesh(msGeo, mat);
   mesh.position.copy(p);
   mesh.userData = m;
   galaxyGroup.add(mesh);
   milestoneMeshes.push(mesh);
 });
+
+// Age of Dinosaurs as a stretch of the Sun's orbit: 230 to 66 million years ago, about two thirds of a lap
+const myaAngle = mya => NOW_ANGLE - mya/GALACTIC_YEAR_MY*Math.PI*2;
+{ const pts=[]; for(let y=66;y<=230;y+=2) pts.push(orbitPoint(myaAngle(y)));
+  const curve=new THREE.CatmullRomCurve3(pts);
+  galaxyGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,160,0.42,8,false), new THREE.MeshBasicMaterial({color:0x4ade80, transparent:true, opacity:0.75})));
+  galaxyGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,160,1.5,8,false), new THREE.MeshBasicMaterial({color:0x22c55e, transparent:true, opacity:0.16, depthWrite:false}))); }
+const LABELS = [
+  {mya:0, k:'You Are Here', c:'now', dy:-24}, {mya:66, k:'K–Pg Extinction', c:'dino', dy:-22}, {mya:230, k:'First dinosaurs', c:'dino', dy:24},
+  {mya:148, k:'Age of Dinosaurs · 230–66 million years ago', c:'arc', dy:-34, btn:1},
+  {mya:41, k:'Cambrian Explosion', c:'dim', dy:-22}, {mya:40, k:'Solar System forms', c:'dim', dy:22}, {mya:220, k:'Snowball Earth', c:'dim', dy:-22}
+].map(o=>{ const e=document.createElement(o.btn?'button':'div'); e.className='glab '+o.c; if(o.btn) e.type='button';
+  document.getElementById('glabels').appendChild(e); return {...o, e, p:orbitPoint(myaAngle(o.mya))}; });
+function labelText(){ LABELS.forEach(o=>{ o.e.innerHTML = X(o.k)+(o.btn?'<small>'+X('See Earth then →')+'</small>':''); }); }
+labelText();
+document.getElementById('lang-toggle-btn').addEventListener('click', labelText);
+const _lp = new THREE.Vector3();
+function placeLabels(){
+  const on = stage==='galaxy'; document.getElementById('glabels').style.opacity = on?1:0; document.getElementById('glabels').style.visibility = on?'visible':'hidden';
+  if(!on) return;
+  LABELS.forEach(o=>{ _lp.copy(o.p); galaxyGroup.localToWorld(_lp); _lp.project(camera);
+    const w=o.e.offsetWidth/2+6, x=clamp((_lp.x*0.5+0.5)*innerWidth, w, innerWidth-w), y=(-_lp.y*0.5+0.5)*innerHeight+o.dy;
+    o.e.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'; o.e.style.display=_lp.z>1?'none':''; });
+}
+function goDinosaurs(){ document.getElementById('slider').value=0; zoomBtn.click(); }
+LABELS.find(o=>o.btn).e.addEventListener('click', goDinosaurs);
 
 const tooltip = document.getElementById('tooltip');
 const _wp = new THREE.Vector3();
@@ -466,7 +512,7 @@ function showMilestoneAt(x, y, touch){
   const hit = pickMilestone(x, y, touch ? 34 : 14);
   if(hit){
     const d = hit.userData;
-    tooltip.innerHTML = '<b>'+d.name+'</b>'+d.desc;
+    tooltip.innerHTML = '<b>'+X(d.name)+'</b>'+X(d.desc);
     tooltip.classList.remove('hidden');
     const w = tooltip.offsetWidth || 230, h = tooltip.offsetHeight || 90;
     let left = touch ? x - w/2 : x + 16;
@@ -991,7 +1037,7 @@ const FOCUS_DIST=1.32;
 const focusBtn=document.getElementById('focusBtn');
 focusBtn.addEventListener('click', ()=>{
   focusMode=!focusMode;
-  focusBtn.textContent = focusMode ? '◎ Exit Focus View' : '◎ Focus: Impact Site';
+  focusBtn.textContent = X(focusMode ? '◎ Exit Focus View' : '◎ Focus: Impact Site');
   if(focusMode) camDistScale=1;
 });
 
@@ -1069,16 +1115,16 @@ function applyTimeline(v){
 
   impactMarker.material.opacity = clamp(p.impact, 0, 1) * 0.9;
   focusBtn.classList.toggle('hidden', p.impact<0.15);
-  if(p.impact<0.15 && focusMode){ focusMode=false; focusBtn.textContent='◎ Focus: Impact Site'; }
+  if(p.impact<0.15 && focusMode){ focusMode=false; focusBtn.textContent=X('◎ Focus: Impact Site'); }
 
-  document.getElementById('eraName').textContent = p.label;
-  document.getElementById('eraYear').textContent = p.year;
+  document.getElementById('eraName').textContent = X(p.label);
+  document.getElementById('eraYear').textContent = X(p.year);
   const icePct = clamp((90-p.ice)*2.3, 0, 65);
   document.getElementById('dIce').textContent = icePct.toFixed(0)+'%';
   document.getElementById('dSea').textContent = (p.sea>0?'+':'')+p.sea.toFixed(0)+' m';
   document.getElementById('dSahara').textContent = Math.round(p.sahara*100)+' / 100';
-  document.getElementById('dBridge').textContent = p.bridge>0.5 ? 'ACTIVE' : (p.bridge>0.05 ? 'RECEDING' : 'SUBMERGED');
-  document.getElementById('dField').textContent = p.reversal>0.15 ? 'INVERTING' : 'STABLE';
+  document.getElementById('dBridge').textContent = X(p.bridge>0.5 ? 'ACTIVE' : (p.bridge>0.05 ? 'RECEDING' : 'SUBMERGED'));
+  document.getElementById('dField').textContent = X(p.reversal>0.15 ? 'INVERTING' : 'STABLE');
 }
 document.getElementById('slider').addEventListener('input', e=>applyTimeline(parseFloat(e.target.value)));
 setInterval(()=>{ if(stage==='earth') applyTimeline(parseFloat(document.getElementById('slider').value)); }, 160);
@@ -1087,7 +1133,7 @@ const gridToggle = document.getElementById('gridToggle');
 function setGrid(on){
   gridOn = on;
   gridToggle.classList.toggle('on', on);
-  document.getElementById('gridState').textContent = 'TELLURIC GRID: ' + (on?'ON':'OFF');
+  document.getElementById('gridState').textContent = X('TELLURIC GRID: ' + (on?'ON':'OFF'));
   applyTimeline(parseFloat(document.getElementById('slider').value));
 }
 gridToggle.addEventListener('click', ()=>setGrid(!gridOn));
@@ -1167,8 +1213,7 @@ zoomBtn.addEventListener('click', ()=>{
       stagebtn.classList.add('hidden');
       earthHud.classList.remove('hidden');
       requestAnimationFrame(()=> document.querySelectorAll('#earthHud .panel, #returnBtn, #focusBtn').forEach(p=>p.classList.add('in')));
-      quoteEl.innerHTML = 'Every era on this globe was, to those who lived it, simply <em>the present</em>. ' +
-        'Impact winters, inverted poles, ice sheets and floods are all the same planet, seen through different coordinates in time.';
+      quoteEl.innerHTML = X(Q2);
       quoteEl.classList.add('in');
       applyTimeline(parseFloat(document.getElementById('slider').value));
     });
@@ -1178,7 +1223,7 @@ zoomBtn.addEventListener('click', ()=>{
 function returnToGalaxy(){
   if(stage!=='earth') return;
   stage = 'transitioning';
-  focusMode = false; focusBtn.textContent = '◎ Focus: Impact Site';
+  focusMode = false; focusBtn.textContent = X('◎ Focus: Impact Site');
   returnBtn.style.pointerEvents = 'none';
   document.querySelectorAll('#earthHud .panel, #returnBtn, #focusBtn').forEach(el=>el.classList.remove('in'));
   quoteEl.classList.remove('in');
@@ -1202,9 +1247,7 @@ function returnToGalaxy(){
       stagebtn.classList.remove('hidden');
       zoomBtn.style.pointerEvents = '';
       returnBtn.style.pointerEvents = 'auto';
-      quoteEl.innerHTML = 'Because we complete a full galactic circle every <em>250 million years</em>, ' +
-        'in our brief epoch we are always traversing uncharted cosmic coordinates — never where we have been before, ' +
-        'and never knowing what lies ahead.';
+      quoteEl.innerHTML = X(Q1);
       quoteEl.classList.add('in');
     });
   });
@@ -1216,7 +1259,7 @@ returnBtn.addEventListener('click', returnToGalaxy);
 ===================================================================== */
 function updateHudReadouts(){
   document.getElementById('phaseReadout').textContent = (Math.abs(yaw)%(Math.PI*2)/(Math.PI*2)*100).toFixed(1)+'%';
-  document.getElementById('vecReadout').textContent = stage==='earth' ? 'GEO-TEMPORAL' : 'GALACTIC ORBIT';
+  document.getElementById('vecReadout').textContent = X(stage==='earth' ? 'GEO-TEMPORAL' : 'GALACTIC ORBIT');
 }
 
 function tick(){
@@ -1249,9 +1292,12 @@ function tick(){
   }
 
   updateHudReadouts();
+  placeLabels();
   renderer.render(scene, camera);
 }
 tick();
+if(location.hash==='#earth') setTimeout(()=>zoomBtn.click(), 500);
+if(location.hash==='#dinosaurs') setTimeout(goDinosaurs, 500);
 
 })();
 </script>

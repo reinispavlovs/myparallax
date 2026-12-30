@@ -42,18 +42,26 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
 
     <!-- Navigation -->
-    <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="index.html" class="text-amber-400 hover:text-amber-300 font-medium text-sm transition">&larr; <span data-i18n="back-home">Back to Main Page</span></a>
-            <div class="flex items-center gap-4">
-                <a href="nde-evidence.html" class="text-xs text-slate-300 hover:text-amber-400 transition hidden sm:inline" data-i18n="nav-nde">NDE & Consciousness</a>
-                <button id="lang-toggle-btn" class="text-xs font-bold uppercase tracking-wider bg-slate-900 border border-slate-700 hover:border-amber-400 text-amber-400 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
-                    <span id="lang-indicator">LV</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </button>
-            </div>
-        </div>
-    </header>
+    <style id="mpn-css">
+html[lang=lv] .l-en{display:none}html:not([lang=lv]) .l-lv{display:none}
+.mpn{position:sticky;top:0;z-index:40;background:rgba(2,6,23,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(30,41,59,.9);font-family:Inter,system-ui,sans-serif}
+.mpn-in{max-width:1200px;margin:0 auto;padding:0 20px;height:68px;display:flex;align-items:center;gap:18px}
+.mpn a{text-decoration:none;color:#cbd5e1}.mpn a:hover{color:#fbbf24}
+.mpn-logo{display:flex;align-items:center;gap:10px;margin-right:auto}.mpn-logo b{font:700 17px Cinzel,serif;letter-spacing:.07em;color:#fff}
+.mpn-logo i{width:36px;height:36px;border-radius:11px;border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.1);color:#fbbf24;display:flex;align-items:center;justify-content:center}
+.mpn-d{display:flex;align-items:center;gap:17px;font-size:14px;font-weight:500;white-space:nowrap}.mpn-d>a.cur{color:#fbbf24}
+.mpn details{position:relative}.mpn summary{list-style:none;cursor:pointer;color:#cbd5e1}.mpn summary::-webkit-details-marker{display:none}.mpn summary:hover{color:#fbbf24}
+.mpn-pop{position:absolute;right:0;top:calc(100% + 12px);min-width:230px;background:#020617;border:1px solid #1e293b;border-radius:12px;padding:8px 0;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.mpn-pop a{display:block;padding:9px 18px;font-size:14px;font-weight:500}.mpn-pop hr{border:0;border-top:1px solid #1e293b;margin:6px 0}.mpn-pop a.cur{color:#fbbf24}
+.mpn #lang-toggle-btn{font:700 13px Inter,sans-serif;color:#fbbf24;background:#0f172a;border:1px solid #334155;border-radius:9px;min-width:44px;height:36px;cursor:pointer;padding:0 10px}.mpn #lang-toggle-btn:hover{border-color:#fbbf24}
+.mpn-m{display:none}.mpn-m summary{font-size:14px;font-weight:600;border:1px solid #334155;border-radius:9px;height:36px;padding:0 12px;display:flex;align-items:center}
+@media(max-width:1160px){.mpn-d{display:none}.mpn-m{display:block}.mpn-in{height:60px;gap:10px}.mpn-pop{max-height:78vh;overflow:auto}.mpn-pop a{padding:11px 18px}}
+</style><header class="mpn"><div class="mpn-in"><a class="mpn-logo" href="/"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="1.5" stroke-dasharray="4 2"/><ellipse cx="12" cy="12" rx="9" ry="3" stroke-width="1.5" transform="rotate(30 12 12)"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></i><b>MYPARALLAX</b></a>
+<nav class="mpn-d" aria-label="Main"><a href="megaliths-cosmology.html" class=cur aria-current=page><span class="l-en">Megaliths</span><span class="l-lv" lang="lv">Megalīti</span></a><a href="nde-evidence.html"><span class="l-en">Near-death</span><span class="l-lv" lang="lv">Klīniskā nāve</span></a><a href="out-of-body-experiences.html"><span class="l-en">Out-of-body</span><span class="l-lv" lang="lv">Ārpus ķermeņa</span></a><a href="cosmic-cycles.html"><span class="l-en">Cosmic cycles</span><span class="l-lv" lang="lv">Kosmiskie cikli</span></a><a href="galaxy.html"><span class="l-en">3D globe</span><span class="l-lv" lang="lv">3D globuss</span></a><a href="evidence-map.html"><span class="l-en">Evidence map</span><span class="l-lv" lang="lv">Pierādījumu karte</span></a><a href="medicine-evidence.html"><span class="l-en">Natural medicine</span><span class="l-lv" lang="lv">Dabas medicīna</span></a><details><summary><span class="l-en">More</span><span class="l-lv" lang="lv">Vairāk</span> ▾</summary><div class="mpn-pop"><a href="nde-journey.html"><span class="l-en">Near-death, step by step</span><span class="l-lv" lang="lv">Klīniskā nāve soli pa solim</span></a><a href="tribunal.html"><span class="l-en">Evidence tribunal</span><span class="l-lv" lang="lv">Pierādījumu tribunāls</span></a><a href="methodology.html"><span class="l-en">How we score evidence</span><span class="l-lv" lang="lv">Kā vērtējam pierādījumus</span></a><a href="/#contribute"><span class="l-en">Send us a study</span><span class="l-lv" lang="lv">Iesūtīt pētījumu</span></a><a href="archive.html"><span class="l-en">Archive</span><span class="l-lv" lang="lv">Arhīvs</span></a></div></details></nav>
+<button id="lang-toggle-btn" type="button" aria-label="Latviski / English"><span id="lang-indicator">LV</span></button>
+<details class="mpn-m"><summary><span class="l-en">Menu</span><span class="l-lv" lang="lv">Izvēlne</span></summary><div class="mpn-pop"><a href="megaliths-cosmology.html" class=cur aria-current=page><span class="l-en">Megaliths</span><span class="l-lv" lang="lv">Megalīti</span></a><a href="nde-evidence.html"><span class="l-en">Near-death</span><span class="l-lv" lang="lv">Klīniskā nāve</span></a><a href="out-of-body-experiences.html"><span class="l-en">Out-of-body</span><span class="l-lv" lang="lv">Ārpus ķermeņa</span></a><a href="cosmic-cycles.html"><span class="l-en">Cosmic cycles</span><span class="l-lv" lang="lv">Kosmiskie cikli</span></a><a href="galaxy.html"><span class="l-en">3D globe</span><span class="l-lv" lang="lv">3D globuss</span></a><a href="evidence-map.html"><span class="l-en">Evidence map</span><span class="l-lv" lang="lv">Pierādījumu karte</span></a><a href="medicine-evidence.html"><span class="l-en">Natural medicine</span><span class="l-lv" lang="lv">Dabas medicīna</span></a><hr><a href="nde-journey.html"><span class="l-en">Near-death, step by step</span><span class="l-lv" lang="lv">Klīniskā nāve soli pa solim</span></a><a href="tribunal.html"><span class="l-en">Evidence tribunal</span><span class="l-lv" lang="lv">Pierādījumu tribunāls</span></a><a href="methodology.html"><span class="l-en">How we score evidence</span><span class="l-lv" lang="lv">Kā vērtējam pierādījumus</span></a><a href="/#contribute"><span class="l-en">Send us a study</span><span class="l-lv" lang="lv">Iesūtīt pētījumu</span></a><a href="archive.html"><span class="l-en">Archive</span><span class="l-lv" lang="lv">Arhīvs</span></a></div></details></div></header>
+<script>try{if(localStorage.getItem('pp-lang')==='LV'){document.documentElement.lang='lv';document.getElementById('lang-indicator').textContent='EN'}}catch(e){}
+document.addEventListener('click',function(e){document.querySelectorAll('.mpn details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});</script>
 
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto px-6 py-16 flex-grow space-y-16">
