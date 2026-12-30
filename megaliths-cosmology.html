@@ -985,7 +985,7 @@
         scene.add(globeGroup);
 
         const textureLoader = new THREE.TextureLoader();
-        const earthTexture = textureLoader.load('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg', () => {
+        const earthTexture = textureLoader.load('/images/earth-night.jpg', () => {
             renderer.render(scene, camera);
         });
 
